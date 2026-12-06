@@ -2,6 +2,7 @@
   "name": "varaq-pdf",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "description": "Varaq PDF — kişisel PDF kitaplığı ve düzenleyici",
   "author": "Osman ÇELİK",
   "homepage": "https://osmancelik.tr",
