@@ -1,0 +1,74 @@
+{
+  "name": "varaq-pdf",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Varaq PDF — kişisel PDF kitaplığı ve düzenleyici",
+  "author": "Osman ÇELİK",
+  "homepage": "https://osmancelik.tr",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-isolation=none tests/*.test.mjs",
+    "desktop:dev": "npm run build && electron .",
+    "desktop:package": "npm run build && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "idb": "^8.0.4",
+    "lucide-react": "^1.88.0",
+    "next": "^16.5.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2"
+  },
+  "main": "desktop/main.cjs",
+  "devDependencies": {
+    "electron": "^40.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.pdfstudio.desktop",
+    "productName": "Varaq PDF",
+    "files": [
+      "desktop/**/*",
+      "out/**/*",
+      "package.json",
+      "assets/app.ico",
+      "assets/app-icon.png"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "assets/app.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "assets/app.ico",
+      "uninstallerIcon": "assets/app.ico",
+      "installerHeaderIcon": "assets/app.ico"
+    },
+    "fileAssociations": [
+      {
+        "ext": "pdf",
+        "name": "Varaq PDF Document",
+        "description": "PDF Document",
+        "mimeType": "application/pdf",
+        "role": "Viewer",
+        "icon": "assets/app.ico"
+      }
+    ]
+  }
+}

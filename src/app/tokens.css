@@ -1,0 +1,230 @@
+/*
+ * Design tokens for Varaq PDF.
+ * Every colour, spacing, radius, size and motion value used by the interface lives here;
+ * component styles in globals.css only reference these variables.
+ * The dark palette is applied through <html data-theme="dark">, which is set before first
+ * paint by the inline script in layout.tsx and kept in sync by src/lib/preferences.ts.
+ * Keep the title bar colours in step with desktop/main.cjs (windowChrome).
+ */
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-ui: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-size-caption: 12px;
+  --font-size-body: 13px;
+  --font-size-subtitle: 14px;
+  --font-size-title: 16px;
+  --font-size-heading: 20px;
+  --line-height-body: 20px;
+  --line-height-caption: 16px;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+
+  /* Spacing: 4px scale */
+  --removal-dialog-width: 440px;
+  --modal-backdrop: rgba(0, 0, 0, 0.4);
+  --modal-backdrop-blur: 3px;
+  --space-half: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Shape */
+  --radius-s: 4px;
+  --radius-m: 6px;
+  --radius-l: 8px;
+  --radius-round: 999px;
+  --border-width: 1px;
+  --focus-width: 2px;
+  --focus-offset: 1px;
+  --focus-offset-inset: -2px; /* for items that fill their container */
+
+  /* Fixed layout sizes */
+  --titlebar-height: 36px;
+  --rail-width: 48px;
+  --rail-width-expanded: 220px;
+  --toolbar-height: 40px;
+  --statusbar-height: 24px;
+  --control-height: 28px;
+  --control-height-large: 32px;
+  --row-height: 48px;
+  --card-min-width: 160px;
+  --master-pane-width: 280px;
+  --detail-pane-width: 300px;
+  --detail-content-width: 720px;
+  --text-measure: 560px;
+  --icon-size: 16px;
+  --icon-size-large: 18px;
+
+  /* Component sizes */
+  --rail-item-height: 36px;
+  --indicator-width: 3px;
+  --search-width: 240px;
+  --search-width-narrow: 160px;
+  --field-width: 180px;
+  --select-min-width: 120px;
+  --page-input-width: 52px;
+  --zoom-input-width: 40px;
+  --menu-min-width: 200px;
+  --menu-max-width: 320px;
+  --toast-max-width: 560px;
+  --empty-state-min-height: 280px;
+  --empty-state-text-width: 360px;
+  --switch-width: 40px;
+  --switch-height: 20px;
+  --switch-knob: 12px;
+  --spinner-size: 10px;
+  --progress-thickness: 2px;
+  --progress-width: 240px;
+  --resizer-width: 6px;
+  --drop-border-width: 2px;
+  --cover-width: 28px;
+  --cover-height: 36px;
+  --cover-radius: 2px;
+  --cover-label-size: 9px;
+  --card-cover-height: 148px;
+  --column-pages: 80px;
+  --column-opened: 150px;
+  --column-size: 80px;
+  --column-actions: 116px;
+  --thumbnail-min-width: 88px;
+  --thumbnail-height: 124px;
+  --editor-page-min-width: 132px;
+  --editor-thumbnail-height: 140px;
+  --merge-thumbnail-size: 72px;
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-normal: 160ms;
+  --duration-spin: 700ms;
+  --duration-progress: 1200ms;
+  --tooltip-delay: 400ms;
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+  /* Surfaces */
+  --surface-1: #f3f3f3; /* window chrome: title bar, rail, status bar */
+  --surface-2: #f9f9f9; /* content layer */
+  --surface-3: #ffffff; /* cards, inputs, flyouts */
+  --viewer-background: #e6e6e6;
+  --page-background: #ffffff;
+  --page-placeholder-text: #767676; /* always drawn on the white page */
+  --print-background: #ffffff;
+  --scrim: rgba(243, 243, 243, 0.86);
+
+  /* Borders */
+  --border: #e2e2e2;
+  --border-strong: #c9c9c9;
+
+  /* Text */
+  --text-1: #1b1b1b;
+  --text-2: #5d5d5d;
+  --text-3: #6b6b6b;
+  --text-disabled: #a3a3a3;
+
+  /* Accent */
+  --accent: #244b78;
+  --accent-hover: #1c3d63;
+  --accent-pressed: #163251;
+  --on-accent: #ffffff;
+  --accent-text: #244b78;
+  --accent-subtle: #e6eef8;
+  --accent-subtle-border: #b9cde6;
+  --focus-ring: #244b78;
+
+  /* Control fills */
+  --control: #ffffff;
+  --control-hover: #f6f6f6;
+  --control-pressed: #eeeeee;
+  --fill-hover: rgba(0, 0, 0, 0.05);
+  --fill-pressed: rgba(0, 0, 0, 0.08);
+  --fill-selected: rgba(0, 0, 0, 0.06);
+  --switch-track: #8a8a8a;
+
+  /* Semantic */
+  --danger: #b3261e;
+  --danger-background: #fdeceb;
+  --danger-border: #f0c4c0;
+  --info: #244b78;
+  --info-background: #eaf1fa;
+  --info-border: #c9d9ee;
+  --success: #0f7b3f;
+
+  /* Text selection and search highlight */
+  --selection: rgba(36, 75, 120, 0.22);
+  --search-highlight: rgba(255, 220, 92, 0.6);
+
+  /* Elevation */
+  --shadow-page: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-flyout: 0 8px 20px rgba(0, 0, 0, 0.16);
+  --shadow-thumbnail: 0 1px 2px rgba(0, 0, 0, 0.18);
+
+  /* Scrollbar */
+  --scrollbar-size: 10px;
+  --scrollbar-inset: 3px;
+  --scrollbar-inset-hover: 2px;
+  --scrollbar-thumb: rgba(0, 0, 0, 0.3);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.48);
+
+  /* Stacking */
+  --layer-rail: 20;
+  --layer-toast: 40;
+  --layer-menu: 60;
+  --layer-drop: 80;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface-1: #202020;
+  --surface-2: #272727;
+  --surface-3: #2e2e2e;
+  --viewer-background: #1a1a1a;
+  --scrim: rgba(32, 32, 32, 0.88);
+
+  --border: #3a3a3a;
+  --border-strong: #505050;
+
+  --text-1: #f3f3f3;
+  --text-2: #c8c8c8;
+  --text-3: #a6a6a6;
+  --text-disabled: #6f6f6f;
+
+  --accent: #8fbcf0;
+  --accent-hover: #a5c9f4;
+  --accent-pressed: #7aa9de;
+  --on-accent: #0e1c2e;
+  --accent-text: #9cc4f2;
+  --accent-subtle: rgba(143, 188, 240, 0.16);
+  --accent-subtle-border: rgba(143, 188, 240, 0.42);
+  --focus-ring: #9cc4f2;
+
+  --control: #343434;
+  --control-hover: #3b3b3b;
+  --control-pressed: #303030;
+  --fill-hover: rgba(255, 255, 255, 0.07);
+  --fill-pressed: rgba(255, 255, 255, 0.1);
+  --fill-selected: rgba(255, 255, 255, 0.09);
+  --switch-track: #9a9a9a;
+
+  --danger: #ff9d94;
+  --danger-background: #442726;
+  --danger-border: #6b3835;
+  --info: #a9cdf3;
+  --info-background: #23303f;
+  --info-border: #34495f;
+  --success: #6ccb8f;
+
+  --selection: rgba(143, 188, 240, 0.3);
+
+  --shadow-page: 0 1px 4px rgba(0, 0, 0, 0.6);
+  --shadow-flyout: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-thumbnail: 0 1px 3px rgba(0, 0, 0, 0.5);
+
+  --scrollbar-thumb: rgba(255, 255, 255, 0.28);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.46);
+}

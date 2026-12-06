@@ -1,0 +1,2 @@
+export {};
+declare global { interface Window { desktop?: {onExternalPdf(callback:(payload:{name?:string;bytes?:Uint8Array;error?:string})=>void):()=>void;openPdfs(multiple:boolean):Promise<{name:string;bytes:Uint8Array}[]>;onCloseRequested(callback:()=>Promise<void>):()=>void;finishClose(success:boolean):void;printPdf(bytes:Uint8Array):Promise<boolean>;saveFile(name:string,bytes:Uint8Array):Promise<boolean>;setTheme?(theme:'system'|'light'|'dark'):void}; } }
